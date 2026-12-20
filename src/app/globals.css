@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --snow: #faf7f2;
+  --snow-card: #fffdf9;
+  --snow-tint: #f2ece1;
+  --ink: #1b241e;
+  --ink-muted: #515b54;
+  --pine: #1b3b2b;
+  --pine-light: #28523d;
+  --cranberry: #9b2226;
+  --cranberry-dark: #7a181b;
+  --brass: #b8860b;
+  --border-warm: #e4dccf;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-snow: var(--snow);
+  --color-snow-card: var(--snow-card);
+  --color-snow-tint: var(--snow-tint);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-pine: var(--pine);
+  --color-pine-light: var(--pine-light);
+  --color-cranberry: var(--cranberry);
+  --color-cranberry-dark: var(--cranberry-dark);
+  --color-brass: var(--brass);
+  --color-border-warm: var(--border-warm);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-handwriting: var(--font-caveat), Georgia, cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--snow);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(27, 59, 43, 0.045) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(155, 34, 38, 0.04) 0%, transparent 38%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.airmail-stripe {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    #9b2226 0 14px,
+    transparent 14px 24px,
+    #1b3b2b 24px 38px,
+    transparent 38px 48px
+  );
+}
+
+.paper-grain {
+  background-color: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-image: radial-gradient(rgba(27, 36, 30, 0.02) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.card-modern {
+  box-shadow:
+    0 1px 2px rgba(27, 59, 43, 0.04),
+    0 14px 34px -14px rgba(27, 59, 43, 0.14);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 2.8s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 110vh, 0);
+  }
+}
+
+.snowflake {
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .animate-float-slow {
+    animation: none !important;
+  }
 }
