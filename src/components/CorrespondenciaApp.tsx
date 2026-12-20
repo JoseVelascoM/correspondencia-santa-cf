@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { MAX_CARTA_LENGTH, type CartaRecord } from "@/lib/santa";
+import {
+  ESTILOS_SANTA,
+  MAX_CARTA_LENGTH,
+  type CartaRecord,
+  type EstiloSanta,
+} from "@/lib/santa";
 import { CartasRecientes } from "./CartasRecientes";
 import { NieveFondo } from "./NieveFondo";
 import { PostalSanta } from "./PostalSanta";
@@ -18,6 +23,7 @@ const SUGERENCIAS_RAPIDAS = [
 export function CorrespondenciaApp() {
   const [nombre, setNombre] = useState("");
   const [ciudad, setCiudad] = useState("");
+  const [estilo, setEstilo] = useState<EstiloSanta>("Familiar");
   const [carta, setCarta] = useState("");
 
   const [tabActiva, setTabActiva] = useState<TabBuzon>("postal");
@@ -114,6 +120,7 @@ export function CorrespondenciaApp() {
         body: JSON.stringify({
           nombre: nombreLimpio,
           ciudad: ciudadLimpia,
+          estilo,
           carta: cartaLimpia,
         }),
       });
@@ -137,6 +144,7 @@ export function CorrespondenciaApp() {
         id: crypto.randomUUID(),
         nombre: nombreLimpio,
         ciudad: ciudadLimpia,
+        estilo,
         carta: cartaLimpia,
         respuesta: respuestaTexto,
         createdAt: new Date().toISOString(),
@@ -253,6 +261,31 @@ export function CorrespondenciaApp() {
                   placeholder="Ej. Ciudad de México, Madrid, Bogotá..."
                   className="w-full rounded-xl border border-border-warm bg-snow/80 px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 transition duration-200 focus:border-pine focus:bg-snow-card focus:outline-none focus:ring-4 focus:ring-pine/10"
                 />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="estilo"
+                  className="mb-1.5 block text-sm font-semibold text-ink"
+                >
+                  Estilo
+                </label>
+                <select
+                  id="estilo"
+                  name="estilo"
+                  value={estilo}
+                  onChange={(e) => {
+                    setEstilo(e.target.value as EstiloSanta);
+                    if (error) setError(null);
+                  }}
+                  className="w-full rounded-xl border border-border-warm bg-snow/80 px-4 py-2.5 text-sm text-ink transition duration-200 focus:border-pine focus:bg-snow-card focus:outline-none focus:ring-4 focus:ring-pine/10"
+                >
+                  {ESTILOS_SANTA.map((opcion) => (
+                    <option key={opcion} value={opcion}>
+                      {opcion}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

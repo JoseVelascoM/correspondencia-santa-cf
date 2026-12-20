@@ -1,11 +1,13 @@
 import { Timestamp } from "@google-cloud/firestore";
 import { NextResponse } from "next/server";
 import { getFirestore } from "@/lib/firestore";
+import { normalizarEstiloSanta, type EstiloSanta } from "@/lib/santa";
 
 export interface CartaResumen {
   id: string;
   nombre: string;
   ciudad: string;
+  estilo?: EstiloSanta;
   respuesta: string;
   createdAt: string;
 }
@@ -38,10 +40,12 @@ export async function GET() {
 
     const cartas: CartaResumen[] = snapshot.docs.map((doc) => {
       const data = doc.data();
+      const estilo = normalizarEstiloSanta(data.estilo);
       return {
         id: doc.id,
         nombre: typeof data.nombre === "string" ? data.nombre : "",
         ciudad: typeof data.ciudad === "string" ? data.ciudad : "",
+        ...(estilo ? { estilo } : {}),
         respuesta: typeof data.respuesta === "string" ? data.respuesta : "",
         createdAt: normalizarFecha(data.createdAt),
       };

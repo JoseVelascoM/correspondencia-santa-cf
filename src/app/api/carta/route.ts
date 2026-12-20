@@ -2,7 +2,13 @@ import { FieldValue } from "@google-cloud/firestore";
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 import { getFirestore } from "@/lib/firestore";
-import { MAX_CARTA_LENGTH, type CartaRecord } from "@/lib/santa";
+import {
+  ESTILOS_SANTA,
+  MAX_CARTA_LENGTH,
+  normalizarEstiloSanta,
+  type CartaRecord,
+  type EstiloSanta,
+} from "@/lib/santa";
 import { listarCartas } from "@/lib/store";
 
 const MODELO_SANTA = "gemini-3.8-flash";
@@ -54,11 +60,24 @@ export async function POST(request: Request) {
     );
   }
 
-  const { nombre, ciudad, carta } = body as Record<string, unknown>;
+  const { nombre, ciudad, carta, estilo } = body as Record<string, unknown>;
 
   const nombreLimpio = typeof nombre === "string" ? nombre.trim() : "";
   const ciudadLimpia = typeof ciudad === "string" ? ciudad.trim() : "";
   const cartaLimpia = typeof carta === "string" ? carta.trim() : "";
+  const estiloNormalizado: EstiloSanta | null =
+    estilo === undefined || estilo === ""
+      ? "Familiar"
+      : normalizarEstiloSanta(estilo);
+
+  if (!estiloNormalizado) {
+    return NextResponse.json(
+      {
+        error: `Estilo inválido. Opciones permitidas: ${ESTILOS_SANTA.join(", ")}.`,
+      },
+      { status: 400 }
+    );
+  }
 
   if (!nombreLimpio || !ciudadLimpia || !cartaLimpia) {
     return NextResponse.json(
@@ -83,9 +102,9 @@ export async function POST(request: Request) {
   try {
     const result = await ai.models.generateContent({
       model: MODELO_SANTA,
-      contents: `Nombre: ${nombreLimpio}\nCiudad: ${ciudadLimpia}\nCarta:\n${cartaLimpia}`,
+      contents: `Nombre: ${nombreLimpio}\nCiudad: ${ciudadLimpia}\nEstilo solicitado para la respuesta: ${estiloNormalizado}\nCarta:\n${cartaLimpia}`,
       config: {
-        systemInstruction: INSTRUCCIONES_SANTA,
+        systemInstruction: `${INSTRUCCIONES_SANTA}\nAdapta el tono de toda tu respuesta al estilo "${estiloNormalizado}" (Familiar: cálido y tradicional; Sarcástico: ingenioso y con humor ácido pero amigable; Emo: melancólico, poético y dramático), manteniendo siempre todas las reglas anteriores.`,
         temperature: 0.8,
       },
     });
@@ -117,6 +136,7 @@ export async function POST(request: Request) {
       nombre: nombreLimpio,
       ciudad: ciudadLimpia,
       carta: cartaLimpia,
+      estilo: estiloNormalizado,
       respuesta,
       createdAt: FieldValue.serverTimestamp(),
     });
@@ -130,6 +150,7 @@ export async function POST(request: Request) {
     nombre: nombreLimpio,
     ciudad: ciudadLimpia,
     carta: cartaLimpia,
+    estilo: estiloNormalizado,
     respuesta,
     createdAt: new Date().toISOString(),
   };

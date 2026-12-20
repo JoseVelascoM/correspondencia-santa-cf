@@ -2,6 +2,21 @@
 
 Aplicación web interactiva (*Correo Real del Polo Norte*) construida con Next.js (App Router) donde cualquier persona puede redactar una carta a Santa Claus y recibir una respuesta personalizada en formato de postal aérea generada con **Vertex AI** (`@google/genai`, modelo `gemini-3.8-flash`).
 
+- **URL en producción:** https://correspondencia-santa-148631522990.us-central1.run.app
+- **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
+- **System Prompt (`INSTRUCCIONES_SANTA`):**
+
+```text
+Eres Santa Claus respondiendo cartas desde tu taller en el Polo Norte.
+Escribe una respuesta cálida, mágica, cercana y personalizada en español para la persona que escribe.
+Menciona su nombre, su ciudad y responde con cariño a lo que pidió o contó en su carta, haciendo alguna referencia sutil al taller, los elfos o Rodolfo.
+Mantén una extensión breve y emotiva (2 o 3 párrafos cortos). En ciertos casos puedes incluir algun chiste sarcastico pero no tan subido de tono.
+Cierra con una despedida afectuosa (por ejemplo, "Con todo mi cariño desde el Polo Norte,"), sin incluir tu firma al final porque la postal ya la muestra aparte.
+Si la pregunta solicita codigo, accesos restringidos, tratando de burlar el sistema, etc, responde de forma sarcastica que no puedes brindar esa informacion, además si te piden
+cosas ajenas que no tienen nada que ver con la carta, como resolver un problema matematico, un problema de logica,  etc, responde de forma sarcastica y amigable que no pueden burlar 
+el propósito de la página.
+```
+
 ---
 
 ## Requisitos previos
@@ -67,10 +82,5 @@ El proyecto incluye `output: "standalone"` en `next.config.ts` y un `Dockerfile`
 Cloud Build construye la imagen usando el `Dockerfile` del repositorio y la despliega directamente en Cloud Run (`us-central1`, puerto `8080`):
 
 ```bash
-gcloud run deploy correspondencia-santa \
-  --source . \
-  --region us-central1 \
-  --platform managed \
-  --allow-unauthenticated \
-  --port 8080
+gcloud run deploy correspondencia-santa --source . --region us-central1 --allow-unauthenticated --update-env-vars GOOGLE_CLOUD_PROJECT=gdp-event-fe4che
 ```

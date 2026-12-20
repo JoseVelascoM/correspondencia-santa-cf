@@ -1,9 +1,26 @@
 export const MAX_CARTA_LENGTH = 500;
 
+export const ESTILOS_SANTA = ["Familiar", "Sarcástico", "Emo"] as const;
+export type EstiloSanta = (typeof ESTILOS_SANTA)[number];
+
+/**
+ * Normaliza un valor de estilo recibido en texto libre o desde Firestore.
+ * Devuelve null si el valor no corresponde a un estilo válido.
+ */
+export function normalizarEstiloSanta(valor: unknown): EstiloSanta | null {
+  if (typeof valor !== "string") return null;
+  const limpio = valor.trim().toLowerCase();
+  if (limpio === "familiar") return "Familiar";
+  if (limpio === "sarcástico" || limpio === "sarcastico") return "Sarcástico";
+  if (limpio === "emo") return "Emo";
+  return null;
+}
+
 export interface CartaInput {
   nombre: string;
   ciudad: string;
   carta: string;
+  estilo?: EstiloSanta;
 }
 
 export interface CartaRecord {
@@ -11,6 +28,7 @@ export interface CartaRecord {
   nombre: string;
   ciudad: string;
   carta?: string;
+  estilo?: EstiloSanta;
   respuesta: string;
   createdAt: string;
 }

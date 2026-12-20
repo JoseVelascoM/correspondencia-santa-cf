@@ -73,13 +73,18 @@ export function CartasRecientes({
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-serif text-base font-bold text-pine">
                         {item.nombre}
                       </span>
                       <span className="rounded-full bg-snow-tint px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                         {item.ciudad}
                       </span>
+                      {item.estilo && (
+                        <span className="rounded-full border border-cranberry/25 bg-cranberry/5 px-2.5 py-0.5 text-xs font-semibold text-cranberry">
+                          {item.estilo}
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs text-ink-muted">{hora}</span>
                   </div>

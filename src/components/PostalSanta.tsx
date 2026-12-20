@@ -160,10 +160,17 @@ export function PostalSanta({ carta, cargando }: PostalSantaProps) {
             <h3 className="font-serif text-2xl font-bold text-pine">
               Para {carta.nombre}
             </h3>
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-snow-tint px-3 py-1 text-xs font-medium text-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-pine" />
-              Destino: {carta.ciudad}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-snow-tint px-3 py-1 text-xs font-medium text-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-pine" />
+                Destino: {carta.ciudad}
+              </p>
+              {carta.estilo && (
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-cranberry/25 bg-cranberry/5 px-3 py-1 text-xs font-semibold text-cranberry">
+                  Estilo: {carta.estilo}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="flex items-center gap-3">
